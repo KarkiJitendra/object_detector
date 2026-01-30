@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Room Object Detection System</title>
+    <meta
+      name="description"
+      content="AI-powered object detection for room analysis using YOLOv8"
+    />
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'detector/css/style.css' %}" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>🏠 Room Object Detection</h1>
+        <p class="subtitle">AI-powered object recognition for your space</p>
+      </header>
+
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="image">
+          <span class="icon">📷</span>
+          Image
+        </button>
+        <button class="tab-btn" data-tab="video">
+          <span class="icon">🎥</span>
+          Video
+        </button>
+        <button class="tab-btn" data-tab="camera">
+          <span class="icon">📹</span>
+          Live Camera
+        </button>
+      </div>
+
+      <!-- Image Tab -->
+      <div class="tab-content active" id="image-tab">
+        <div class="upload-zone" id="image-upload-zone">
+          <div class="upload-icon">📁</div>
+          <p class="upload-text">Drag & drop an image or click to browse</p>
+          <p class="upload-hint">Supports: JPG, PNG, WEBP</p>
+          <input type="file" id="image-input" accept="image/*" hidden />
+        </div>
+        <div class="results-container" id="image-results" style="display: none">
+          <div class="image-preview">
+            <img id="image-preview" alt="Detected objects" />
+          </div>
+          <div class="detections-panel">
+            <h3>Detected Objects</h3>
+            <div id="image-detections-list"></div>
+          </div>
+        </div>
+        <div class="loading" id="image-loading" style="display: none">
+          <div class="spinner"></div>
+          <p>Analyzing image...</p>
+        </div>
+      </div>
+
+      <!-- Video Tab -->
+      <div class="tab-content" id="video-tab">
+        <div class="upload-zone" id="video-upload-zone">
+          <div class="upload-icon">🎬</div>
+          <p class="upload-text">Drag & drop a video or click to browse</p>
+          <p class="upload-hint">Supports: MP4, AVI, MOV</p>
+          <input type="file" id="video-input" accept="video/*" hidden />
+        </div>
+        <div class="results-container" id="video-results" style="display: none">
+          <div class="video-preview">
+            <video id="video-preview" controls></video>
+          </div>
+          <div class="detections-panel">
+            <h3>Detection Summary</h3>
+            <div id="video-detections-list"></div>
+          </div>
+        </div>
+        <div class="loading" id="video-loading" style="display: none">
+          <div class="spinner"></div>
+          <p>Processing video... This may take a moment</p>
+        </div>
+      </div>
+
+      <!-- Camera Tab -->
+      <div class="tab-content" id="camera-tab">
+        <div class="camera-container">
+          <div class="camera-view">
+            <video id="camera-video" autoplay playsinline></video>
+            <canvas id="camera-canvas" style="display: none"></canvas>
+            <img id="camera-preview" alt="Camera feed" />
+          </div>
+          <div class="camera-controls">
+            <button id="start-camera-btn" class="btn-primary">
+              <span class="icon">▶️</span>
+              Start Camera
+            </button>
+            <button
+              id="stop-camera-btn"
+              class="btn-secondary"
+              style="display: none"
+            >
+              <span class="icon">⏹️</span>
+              Stop Camera
+            </button>
+          </div>
+          <div class="detections-panel">
+            <h3>Live Detections</h3>
+            <div id="camera-detections-list"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="{% static 'detector/js/main.js' %}"></script>
+  </body>
+</html>
